@@ -2,7 +2,7 @@
   "name": "mldock",
   "displayName": "MLDock: Machine Learning & Data Science Snippets",
   "description": "200 searchable Python machine learning snippets: pandas, NumPy, scikit-learn, XGBoost. Data cleaning, EDA, classification, regression, tuning.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "MrudulMistri",
   "icon": "icon.png",
   "engines": {
