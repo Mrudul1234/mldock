@@ -1,0 +1,80 @@
+{
+  "name": "mldock",
+  "displayName": "MLDock: Machine Learning & Data Science Snippets",
+  "description": "200 searchable Python machine learning snippets: pandas, NumPy, scikit-learn, XGBoost. Data cleaning, EDA, classification, regression, tuning.",
+  "version": "1.0.1",
+  "publisher": "mrudul",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mldock.open",
+        "title": "MLDock: Open",
+        "icon": {
+          "light": "toolbar.png",
+          "dark": "toolbar.png"
+        }
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mldock.open",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mrudul1234/mldock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mrudul1234/mldock/issues"
+  },
+  "categories": [
+    "Snippets",
+    "Data Science",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "machine learning",
+    "python",
+    "data science",
+    "snippets",
+    "code snippets",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "sklearn",
+    "xgboost",
+    "lightgbm",
+    "catboost",
+    "keras",
+    "data analysis",
+    "data cleaning",
+    "preprocessing",
+    "eda",
+    "feature engineering",
+    "classification",
+    "regression",
+    "clustering",
+    "random forest",
+    "hyperparameter tuning",
+    "model evaluation",
+    "ensemble",
+    "kaggle",
+    "artificial intelligence"
+  ],
+  "galleryBanner": {
+    "color": "#000000",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "homepage": "https://github.com/Mrudul1234/mldock#readme"
+}

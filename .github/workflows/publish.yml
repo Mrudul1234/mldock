@@ -1,0 +1,52 @@
+name: Publish extension
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # used only when there is no VSCE_PAT secret
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install vsce
+        run: npm install -g @vscode/vsce@4.1.1
+
+      - name: Check README images and tag
+        run: |
+          for f in images/logo.png images/overview.png images/code.png images/search.png; do
+            [ -f "$f" ] || { echo "::error::Missing $f (README uses it)"; exit 1; }
+          done
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            v="v$(node -p "require('./package.json').version")"
+            [ "$v" = "$GITHUB_REF_NAME" ] || { echo "::error::Tag $GITHUB_REF_NAME does not match $v"; exit 1; }
+          fi
+
+      - name: Package
+        run: vsce package --out mldock.vsix
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mldock-vsix
+          path: mldock.vsix
+
+      - name: Publish
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -n "$VSCE_PAT" ]; then
+            vsce publish --packagePath mldock.vsix
+          else
+            unset VSCE_PAT
+            vsce publish --packagePath mldock.vsix --oidc
+          fi

@@ -1,0 +1,5 @@
+*.vsix
+images/**
+.git/**
+.github/**
+.gitignore
