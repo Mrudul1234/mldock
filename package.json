@@ -2,7 +2,7 @@
   "name": "mldock",
   "displayName": "MLDock: Machine Learning & Data Science Snippets",
   "description": "200 searchable Python machine learning snippets: pandas, NumPy, scikit-learn, XGBoost. Data cleaning, EDA, classification, regression, tuning.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "MrudulMistri",
   "icon": "icon.png",
   "engines": {
@@ -14,10 +14,7 @@
       {
         "command": "mldock.open",
         "title": "MLDock: Open",
-        "icon": {
-          "light": "toolbar.png",
-          "dark": "toolbar.png"
-        }
+        "icon": "$(book)"
       }
     ],
     "menus": {
@@ -72,8 +69,8 @@
     "artificial intelligence"
   ],
   "galleryBanner": {
-    "color": "#000000",
-    "theme": "dark"
+    "color": "#F4F2F3",
+    "theme": "light"
   },
   "pricing": "Free",
   "homepage": "https://github.com/Mrudul1234/mldock#readme"
